@@ -61,7 +61,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-      <Header onOpenSettings={() => setIsSettingsOpen(true)} />
+      <Header
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        onToggleAdmin={handleToggleAdminMode}
+        isAdminMode={isAdminMode}
+      />
 
       <main className="pb-24">
         {isAdminMode && (

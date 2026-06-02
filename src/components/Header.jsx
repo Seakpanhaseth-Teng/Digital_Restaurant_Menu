@@ -1,9 +1,38 @@
-export default function Header({ onOpenSettings }) {
+import { useRef, useState } from 'react';
+
+export default function Header({ onOpenSettings, onToggleAdmin, isAdminMode }) {
+  const tapCount = useRef(0);
+  const [showAdminBtn, setShowAdminBtn] = useState(false);
+
+  const handleTitleTap = () => {
+    tapCount.current += 1;
+    if (tapCount.current >= 5) {
+      setShowAdminBtn(true);
+      tapCount.current = 0;
+    }
+  };
+
   return (
     <header className="flex items-center justify-between bg-white px-4 py-4 shadow-sm dark:bg-gray-800">
-      <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-        Menu
-      </h1>
+      <div className="flex items-center gap-3">
+        <h1
+          onClick={handleTitleTap}
+          className="cursor-default text-xl font-bold tracking-tight text-gray-900 dark:text-white"
+        >
+          Menu
+        </h1>
+        {showAdminBtn && (
+          <button
+            onClick={() => {
+              onToggleAdmin();
+              setShowAdminBtn(false);
+            }}
+            className="rounded-lg bg-black px-3 py-1 text-xs font-medium text-white dark:bg-white dark:text-black"
+          >
+            {isAdminMode ? '✧ Exit Manager' : '✧ Manager Access'}
+          </button>
+        )}
+      </div>
       <button
         onClick={onOpenSettings}
         className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700"
