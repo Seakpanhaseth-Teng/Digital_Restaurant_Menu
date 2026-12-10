@@ -1,5 +1,7 @@
-export function validateMenuItem(formData) {
-  const errors = {};
+import type { MenuFormData, ValidationResult, ValidationErrors } from '../types';
+
+export function validateMenuItem(formData: MenuFormData): ValidationResult {
+  const errors: ValidationErrors = {};
 
   if (!formData.name || typeof formData.name !== 'string' || !formData.name.trim()) {
     errors.name = 'Name is required';

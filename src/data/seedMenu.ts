@@ -1,6 +1,8 @@
-const seedMenu = [
+import type { MenuItem } from '../types';
+
+const seedMenu: MenuItem[] = [
   {
-    id: crypto.randomUUID(),
+    id: 'seed-001',
     name: 'Signature Beef Noodles',
     description: 'Slow-cooked beef broth with handmade noodles, topped with fresh herbs and chili oil',
     price: 8.99,
@@ -10,7 +12,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-002',
     name: 'Grilled Lemongrass Chicken',
     description: 'Marinated chicken breast served with jasmine rice and tangy dipping sauce',
     price: 7.49,
@@ -20,7 +22,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-003',
     name: 'Vegetable Pad Thai',
     description: 'Stir-fried rice noodles with vegetables, peanuts, and tamarind sauce',
     price: 6.99,
@@ -30,7 +32,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-004',
     name: 'Spring Rolls',
     description: 'Crispy fried spring rolls stuffed with vegetables and glass noodles',
     price: 4.49,
@@ -40,7 +42,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-005',
     name: 'Tom Yum Soup',
     description: 'Spicy and sour shrimp soup with mushrooms, lemongrass, and galangal',
     price: 5.99,
@@ -50,7 +52,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-006',
     name: 'Mango Sticky Rice',
     description: 'Sweet sticky rice with ripe mango slices drizzled with coconut cream',
     price: 5.49,
@@ -60,7 +62,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-007',
     name: 'Fried Ice Cream',
     description: 'Vanilla ice cream coated in crispy batter, flash-fried and drizzled with chocolate',
     price: 4.99,
@@ -70,7 +72,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-008',
     name: 'Thai Iced Tea',
     description: 'Creamy sweet tea with condensed milk served over ice',
     price: 2.99,
@@ -80,7 +82,7 @@ const seedMenu = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: crypto.randomUUID(),
+    id: 'seed-009',
     name: 'Coconut Water',
     description: 'Fresh chilled coconut water served in a chilled glass',
     price: 2.49,

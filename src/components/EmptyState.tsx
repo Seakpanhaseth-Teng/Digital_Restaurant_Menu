@@ -1,12 +1,20 @@
-export default function EmptyState({ title, description, actionLabel, onAction }) {
+export interface EmptyStateProps {
+  title: string;
+  description?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+}
+
+export default function EmptyState({ title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
+    <div className="flex flex-col items-center justify-center px-4 py-16 text-center animate-fade-in">
       <svg
         className="mb-4 h-16 w-16 text-gray-300 dark:text-gray-600"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
         strokeWidth={1}
+        aria-hidden="true"
       >
         <path
           strokeLinecap="round"
@@ -15,7 +23,7 @@ export default function EmptyState({ title, description, actionLabel, onAction }
         />
       </svg>
 
-      <h3 className="mb-1 text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
+      <h3 className="mb-1 text-lg font-semibold text-gray-900 dark:text-white font-display">{title}</h3>
 
       {description && (
         <p className="mb-6 max-w-xs text-sm text-gray-500 dark:text-gray-400">{description}</p>
@@ -24,7 +32,7 @@ export default function EmptyState({ title, description, actionLabel, onAction }
       {actionLabel && onAction && (
         <button
           onClick={onAction}
-          className="rounded-xl bg-black px-6 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+          className="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-brand-700 dark:bg-white dark:text-black dark:hover:bg-brand-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-brand-400"
         >
           {actionLabel}
         </button>
