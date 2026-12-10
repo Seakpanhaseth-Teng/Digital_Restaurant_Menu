@@ -1,0 +1,20 @@
+{
+  "name": "Digital Restaurant Menu",
+  "short_name": "Menu",
+  "description": "Digital restaurant menu for QR code ordering",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf4e3",
+  "theme_color": "#e87a3c",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["food", "restaurant"],
+  "lang": "en"
+}

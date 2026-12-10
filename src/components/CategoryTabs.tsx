@@ -15,7 +15,6 @@ export default function CategoryTabs({ categories, activeCategory, onCategoryCha
           <button
             key={cat}
             role="tab"
-            aria-pressed={isActive}
             aria-current={isActive ? 'true' : undefined}
             onClick={() => onCategoryChange(cat)}
             className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-all min-h-[44px] ${

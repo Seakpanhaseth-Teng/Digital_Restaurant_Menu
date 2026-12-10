@@ -9,6 +9,8 @@ import EmptyState from '@/components/EmptyState';
 import AdminToolbar from '@/components/admin/AdminToolbar';
 import MenuItemModal from '@/components/admin/MenuItemModal';
 import SettingsDrawer from '@/components/admin/SettingsDrawer';
+import AdminLogin from '@/components/admin/AdminLogin';
+import AdminPinSetup from '@/components/admin/AdminPinSetup';
 import type { MenuItem, MenuFormData } from '@/types';
 
 export default function App() {
@@ -26,8 +28,15 @@ export default function App() {
   } = useMenuItems();
 
   const { darkMode, toggleDarkMode } = useTheme();
-  const { isAdminMode, toggleAdminMode } = useAdminMode();
+  const {
+    isAdminMode,
+    pinSetupRequired,
+    logout,
+  } = useAdminMode();
+
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [showAdminAuth, setShowAdminAuth] = useState(false);
+  const [showAdminSetup, setShowAdminSetup] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -41,7 +50,21 @@ export default function App() {
     deleteItem(id);
   };
 
-  const handleToggleAdminMode = () => toggleAdminMode();
+  const handleOpenAdminLogin = () => {
+    setShowAdminAuth(true);
+  };
+
+  const handleOpenAdminSetup = () => {
+    setShowAdminSetup(true);
+  };
+
+  const handleAdminLogin = () => {
+    setShowAdminAuth(false);
+  };
+
+  const handleAdminSetupComplete = () => {
+    setShowAdminSetup(false);
+  };
 
   return (
     <div className="min-h-screen bg-brand-50 dark:bg-gray-950 text-gray-900 dark:text-white">
@@ -55,8 +78,11 @@ export default function App() {
 
       <Header
         onOpenSettings={() => setIsSettingsOpen(true)}
-        onToggleAdmin={handleToggleAdminMode}
         isAdminMode={isAdminMode}
+        pinSetupRequired={pinSetupRequired}
+        onOpenAdminLogin={handleOpenAdminLogin}
+        onOpenAdminSetup={handleOpenAdminSetup}
+        onLogout={logout}
       />
 
       <main id="main-content" className="pb-24">
@@ -111,6 +137,20 @@ export default function App() {
         )}
       </main>
 
+      {showAdminAuth && (
+        <AdminLogin
+          onLogin={handleAdminLogin}
+          onSetup={() => {
+            setShowAdminAuth(false);
+            setShowAdminSetup(true);
+          }}
+        />
+      )}
+
+      {showAdminSetup && (
+        <AdminPinSetup onComplete={handleAdminSetupComplete} />
+      )}
+
       <MenuItemModal
         isOpen={isModalOpen}
         onClose={() => {
@@ -126,8 +166,6 @@ export default function App() {
         onClose={() => setIsSettingsOpen(false)}
         darkMode={darkMode}
         setDarkMode={toggleDarkMode}
-        isAdminMode={isAdminMode}
-        setIsAdminMode={toggleAdminMode}
       />
     </div>
   );

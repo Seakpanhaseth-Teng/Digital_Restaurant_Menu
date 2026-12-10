@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { getMenuItems, saveMenuItems, addMenuItem, updateMenuItem, deleteMenuItem, seedIfEmpty } from './storage';
 

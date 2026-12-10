@@ -5,11 +5,9 @@ export interface SettingsDrawerProps {
   onClose: () => void;
   darkMode: boolean;
   setDarkMode: () => void;
-  isAdminMode: boolean;
-  setIsAdminMode: () => void;
 }
 
-export default function SettingsDrawer({ isOpen, onClose, darkMode, setDarkMode, isAdminMode, setIsAdminMode }: SettingsDrawerProps) {
+export default function SettingsDrawer({ isOpen, onClose, darkMode, setDarkMode }: SettingsDrawerProps) {
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -24,7 +22,19 @@ export default function SettingsDrawer({ isOpen, onClose, darkMode, setDarkMode,
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div
+        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+        role="button"
+        aria-label="Close settings"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onClose();
+          }
+        }}
+      />
       <div className="fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl bg-white p-6 shadow-2xl dark:bg-gray-900 animate-slide-up">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white font-display">Settings</h2>
@@ -44,17 +54,6 @@ export default function SettingsDrawer({ isOpen, onClose, darkMode, setDarkMode,
               onChange={() => setDarkMode()}
               className="h-5 w-5 rounded border-gray-300 text-brand-600 focus:ring-brand-600 dark:border-gray-600"
               aria-label="Toggle dark mode"
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-gray-900 dark:text-white">Manager Workspace</span>
-            <input
-              type="checkbox"
-              checked={isAdminMode}
-              onChange={() => setIsAdminMode()}
-              className="h-5 w-5 rounded border-gray-300 text-brand-600 focus:ring-brand-600 dark:border-gray-600"
-              aria-label="Toggle manager workspace"
             />
           </div>
         </div>

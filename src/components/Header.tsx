@@ -1,23 +1,51 @@
 export interface HeaderProps {
   onOpenSettings: () => void;
-  onToggleAdmin: () => void;
   isAdminMode: boolean;
+  pinSetupRequired: boolean;
+  onOpenAdminLogin: () => void;
+  onOpenAdminSetup: () => void;
+  onLogout: () => void;
 }
 
-export default function Header({ onOpenSettings, onToggleAdmin, isAdminMode }: HeaderProps) {
+export default function Header({
+  onOpenSettings,
+  isAdminMode,
+  pinSetupRequired,
+  onOpenAdminLogin,
+  onOpenAdminSetup,
+  onLogout,
+}: HeaderProps) {
   return (
     <header className="flex items-center justify-between bg-white px-4 py-4 shadow-sm dark:bg-gray-800 sticky top-0 z-20 border-b border-gray-100 dark:border-gray-700">
       <div className="flex items-center gap-3">
         <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
           Menu
         </h1>
-        <button
-          onClick={onToggleAdmin}
-          className="rounded-lg px-3 py-1.5 text-xs font-medium text-white bg-brand-600 transition-all hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-brand-400"
-          aria-label={isAdminMode ? 'Exit manager mode' : 'Enter manager mode'}
-        >
-          {isAdminMode ? 'Exit Manager' : 'Manager Access'}
-        </button>
+        {isAdminMode ? (
+          <button
+            onClick={onLogout}
+            className="rounded-lg px-3 py-1.5 text-xs font-medium text-white bg-brand-600 transition-all hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-brand-400"
+            aria-label="Exit manager mode"
+          >
+            Exit Manager
+          </button>
+        ) : pinSetupRequired ? (
+          <button
+            onClick={onOpenAdminSetup}
+            className="rounded-lg px-3 py-1.5 text-xs font-medium text-white bg-brand-600 transition-all hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-brand-400"
+            aria-label="Set up manager PIN"
+          >
+            Setup Manager
+          </button>
+        ) : (
+          <button
+            onClick={onOpenAdminLogin}
+            className="rounded-lg px-3 py-1.5 text-xs font-medium text-white bg-brand-600 transition-all hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-brand-400"
+            aria-label="Manager login"
+          >
+            Manager Login
+          </button>
+        )}
       </div>
       <button
         onClick={onOpenSettings}

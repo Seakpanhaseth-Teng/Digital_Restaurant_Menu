@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { validateMenuItem } from '@/utils/validation';
+import { sanitizeImageUrl } from '@/utils/imageUrl';
 import type { MenuFormData, MenuItem } from '@/types';
 
 const EMPTY_FORM: MenuFormData = {
@@ -33,6 +34,7 @@ export default function MenuItemModal({ isOpen, onClose, onSave, editingItem }: 
 
   useEffect(() => {
     if (editingItem) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFormData({
         name: editingItem.name || '',
         description: editingItem.description || '',
@@ -73,7 +75,19 @@ export default function MenuItemModal({ isOpen, onClose, onSave, editingItem }: 
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div
+        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+        role="button"
+        aria-label="Close modal"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onClose();
+          }
+        }}
+      />
       <div
         className="fixed inset-x-4 top-[10%] z-50 mx-auto max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-900 animate-scale-in"
         role="dialog"
@@ -164,7 +178,7 @@ export default function MenuItemModal({ isOpen, onClose, onSave, editingItem }: 
               type="text"
               placeholder="Image URL"
               value={formData.image}
-              onChange={(e) => updateField('image', e.target.value)}
+              onChange={(e) => updateField('image', sanitizeImageUrl(e.target.value))}
               className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-600 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500 dark:focus:ring-brand-400 focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-brand-400"
             />
           </div>

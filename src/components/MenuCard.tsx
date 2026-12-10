@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { sanitizeImageUrl } from '@/utils/imageUrl';
 import type { MenuItem } from '@/types';
 
 export interface MenuCardProps {
@@ -22,7 +23,7 @@ export default function MenuCard({ item, isAdmin, onEdit, onDelete }: MenuCardPr
     <div className="overflow-hidden rounded-2xl bg-white shadow-md dark:bg-gray-800 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border border-gray-100 dark:border-gray-700 group">
       {showImage ? (
         <img
-          src={item.image}
+          src={sanitizeImageUrl(item.image)}
           alt={item.name}
           className="h-40 w-full object-cover"
           onError={() => setImgError(true)}
